@@ -45,7 +45,7 @@
             "
           ></q-select>
           <br />
-          <div>Dam Infrastructure</div>
+          <div>NJDEP Dam Safety Information</div>
           <q-select
             multiple
             class="q-my-sm"
@@ -111,7 +111,7 @@
           ></q-checkbox>
           <br />
           <br />
-          <div>NJ State Dam Removal Partnership</div>
+          <div>NJ Statewide Dam Removal Partnership</div>
           <q-checkbox
             label="Dam Removal Projects"
             v-model="ms.sdrpCheckbox"
@@ -257,6 +257,63 @@
         Zoom in to view the Waterbodies layer
       </div>
     </div>
+
+    <!-- Intro Dialog -->
+    <q-dialog v-model="ms.mapInfo">
+      <q-card>
+        <q-card-section class="q-mb-md q-mx-md">
+          <div class="text-h6 text-center q-ma-md">
+            Explore New Jersey's Dams
+          </div>
+          <div>
+            The map's layer displays the predicted relative ecologic benefits of
+            removing dams that are tracked by the NJ DEP Division of Dam Safety
+            (exported from their database in December 2020). The
+            <a href="https://njdams.org/" target="_blank"
+              >NJ Statewide Dam Removal Partnership</a
+            >
+            values the predicted ecologic benefit score from the
+            <a
+              href="https://freshwaternetwork.org/projects/aquatic-barrier-prioritization/"
+              target="_blank"
+              >Northeast Aquatic Connectivity project's tool</a
+            >
+            as a way to identify opportunities for connectivity restoration
+            projects (this tool was developed as part of the
+            <a href="https://streamcontinuity.org/" target="_blank"
+              >North Atlantic Aquatic Connectivity Collaborative</a
+            >
+            and is part of a family of spatial decision support tools supported
+            through the
+            <a
+              href="https://coastalresilience.org/natural-solutions/toolkit/"
+              target="_blank"
+              >Natural Solutions Toolkit</a
+            >). These scores represent consensus rankings from a multi-factor
+            analysis to identify which dams relative to others, if removed,
+            would yield more benefits for anadromous fish (those that spend most
+            of their lives in saltwater but return upriver to freshwater streams
+            to spawn). This layer shows predicted relative benefits of each dam
+            displayed compared to the rest of the dams across New Jersey
+          </div>
+          <br />
+          <div>
+            <b>Data Disclaimer:</b> Aquatic barrier data presented on this map
+            are derived in part from the National Aquatic Connectivity
+            Collaborative (NACC) National Aquatic Barrier Inventory &
+            Prioritization Tool, compiled and maintained by the Southeast
+            Aquatic Resources Partnership (SARP). The inventory is continually
+            updated and incorporates data from multiple local, state, federal,
+            and partner sources. Data shown here are intended for informational
+            and planning purposes and may not reflect current site conditions.
+          </div>
+        </q-card-section>
+
+        <q-card-actions align="center" class="q-ma-md">
+          <q-btn label="Enter" color="primary" v-close-popup />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
   </div>
 </template>
 
@@ -547,6 +604,7 @@ const onReady = (event) => {
       <b>Hazard Classification:</b> {Hazard}<br/>
       <b>Condition:</b> {Condition}<br/>
       <b>River:</b> {River}<br/>
+      <b>Watershed Name:</b> {Basin}<br/>
       <b>River Miles Reconnected:</b> {GainMiles}<br/><br/>
       <b>Overburdened Communities Tract:</b> {EJTract}<br/>
       <b>Overburdened Communities - Tribal:</b> {EJTribal}<br/>

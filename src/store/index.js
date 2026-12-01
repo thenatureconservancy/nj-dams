@@ -20,6 +20,7 @@ export const useMapStore = defineStore("mapStore", () => {
   const openDamFactsheet = ref(false);
   const displayLegend = ref(true);
   const dashboardInfo = ref(true);
+  const mapInfo = ref(true);
   const overburdenedVis = ref(false);
   const waterbodiesAlert = ref(false);
   const waterbodiesVis = ref(false);
@@ -54,6 +55,7 @@ export const useMapStore = defineStore("mapStore", () => {
     openDamFactsheet,
     displayLegend,
     dashboardInfo,
+    mapInfo,
     overburdenedVis,
     waterbodiesAlert,
     waterbodiesVis,

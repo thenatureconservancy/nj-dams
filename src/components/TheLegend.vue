@@ -1,12 +1,27 @@
 <template>
   <div
     class="q-pa-md shadow-1"
-    style="background-color: white; width: 225px; height: fit-content"
+    style="background-color: white; width: 250px; height: fit-content"
   >
     <div v-if="route.name == 'map'">
       <!-- Dams -->
       <div>
-        <div class="q-mb-md">Prioritization for Ecologic Gains</div>
+        <div class="q-mb-md" style="display: flex; line-height: 1">
+          Prioritization for Ecologic Gains<span
+            class="material-icons-outlined q-ml-sm"
+          >
+            info
+            <q-tooltip
+              class="bg-white text-black text-body1"
+              style="width: 350px; border: 1px solid black"
+              anchor="center right"
+              self="center start"
+            >
+              Ranks the ecologic benefits that are predicted to result from dam
+              removals</q-tooltip
+            >
+          </span>
+        </div>
         <div>
           <div
             class="q-mb-md"
@@ -285,21 +300,37 @@
       <div>
         <div class="q-mb-md">SDRP Projects</div>
         <div>
-          <div
-            class="q-mb-md"
-            style="display: flex; align-items: center; gap: 12px"
-          >
-            <div
-              style="
-                background-color: #166534;
-                border: 1px solid black;
-                height: 16px;
-                width: 16px;
-                border-radius: 50px;
-                flex-shrink: 0;
-              "
-            ></div>
-            <div style="line-height: 1">Dam Removal Project</div>
+          <div class="q-mb-sm" style="align-items: center; gap: 12px">
+            <div style="display: flex">
+              <div
+                style="
+                  background-color: #166534;
+                  border: 1px solid black;
+                  height: 16px;
+                  width: 16px;
+                  border-radius: 50px;
+                  flex-shrink: 0;
+                "
+              ></div>
+              <div style="line-height: 1" class="q-ml-sm">
+                Active Dam Removal Project
+              </div>
+            </div>
+            <div style="display: flex" class="q-mt-sm">
+              <div
+                style="
+                  background-color: #a1d99b;
+                  border: 1px solid black;
+                  height: 16px;
+                  width: 16px;
+                  border-radius: 50px;
+                  flex-shrink: 0;
+                "
+              ></div>
+              <div style="line-height: 1" class="q-ml-sm">
+                Completed Dam Removal Project
+              </div>
+            </div>
           </div>
         </div>
       </div>

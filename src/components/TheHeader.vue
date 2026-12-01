@@ -50,39 +50,33 @@
           <q-item clickable v-ripple @click="$router.push('/monitoring')">
             <q-item-section>Monitoring</q-item-section>
           </q-item>
-          <q-item clickable v-ripple @click="$router.push('/funding')">
+          <!-- <q-item clickable v-ripple @click="$router.push('/funding')">
             <q-item-section>Funding</q-item-section>
-          </q-item>
+          </q-item> -->
         </q-list>
       </q-btn-dropdown>
       <q-btn
         flat
         :to="{ name: 'map' }"
         :active="activeTab === 'map'"
-        label="Explore Dams"
+        label="Explore NJ's Dams"
       />
       <q-btn
         flat
         :to="{ name: 'dashboard' }"
         :active="activeTab === 'dashboard'"
-        label="SDRP Projects"
+        label="Project Map"
       />
       <q-btn-dropdown stretch flat label="RESOURCES" hover aria-haspopup="menu">
         <q-list>
-          <q-item clickable v-ripple @click="$router.push('/resources')">
-            <q-item-section>References</q-item-section>
-          </q-item>
           <q-item clickable v-ripple @click="$router.push('/case-studies')">
             <q-item-section>Case Studies</q-item-section>
           </q-item>
-          <q-item clickable v-ripple @click="$router.push('/news')">
-            <q-item-section>In the News</q-item-section>
+          <q-item clickable v-ripple @click="$router.push('/webinars')">
+            <q-item-section>Webinars</q-item-section>
           </q-item>
           <q-item clickable v-ripple @click="$router.push('/videos')">
             <q-item-section>Videos</q-item-section>
-          </q-item>
-          <q-item clickable v-ripple @click="$router.push('/webinars')">
-            <q-item-section>Webinars</q-item-section>
           </q-item>
           <q-item
             clickable
@@ -92,10 +86,22 @@
             <q-item-section>Reports and<br />Publications</q-item-section>
           </q-item>
           <q-item clickable v-ripple @click="$router.push('/data')">
-            <q-item-section>Data</q-item-section>
+            <q-item-section>Data Resources</q-item-section>
+          </q-item>
+          <q-item clickable v-ripple @click="$router.push('/news')">
+            <q-item-section>In the News</q-item-section>
+          </q-item>
+          <q-item clickable v-ripple @click="$router.push('/resources')">
+            <q-item-section>Site References</q-item-section>
           </q-item>
         </q-list>
       </q-btn-dropdown>
+      <q-btn
+        flat
+        :to="{ name: 'funding' }"
+        :active="activeTab === 'funding'"
+        label="Funding"
+      />
       <q-btn
         flat
         :to="{ name: 'faq' }"
@@ -131,21 +137,18 @@
           <q-item clickable v-close-popup @click="$router.push('/monitoring')">
             <q-item-section>Monitoring</q-item-section>
           </q-item>
-          <q-item clickable v-close-popup @click="$router.push('/funding')">
+          <!-- <q-item clickable v-close-popup @click="$router.push('/funding')">
             <q-item-section>Funding</q-item-section>
-          </q-item>
+          </q-item> -->
           <q-separator />
           <q-item clickable v-close-popup :to="{ name: 'map' }">
-            <q-item-section>Explore Dams</q-item-section>
+            <q-item-section>Explore NJ's Dams</q-item-section>
           </q-item>
           <q-item clickable v-close-popup :to="{ name: 'dashboard' }">
-            <q-item-section>SDRP Projects</q-item-section>
+            <q-item-section>Project Map</q-item-section>
           </q-item>
           <q-separator />
           <q-item-label header>Resources</q-item-label>
-          <q-item clickable v-close-popup @click="$router.push('/resources')">
-            <q-item-section>References</q-item-section>
-          </q-item>
           <q-item
             clickable
             v-close-popup
@@ -153,14 +156,11 @@
           >
             <q-item-section>Case Studies</q-item-section>
           </q-item>
-          <q-item clickable v-close-popup @click="$router.push('/news')">
-            <q-item-section>In the News</q-item-section>
+          <q-item clickable v-close-popup @click="$router.push('/webinars')">
+            <q-item-section>Webinars</q-item-section>
           </q-item>
           <q-item clickable v-close-popup @click="$router.push('/videos')">
             <q-item-section>Videos</q-item-section>
-          </q-item>
-          <q-item clickable v-close-popup @click="$router.push('/webinars')">
-            <q-item-section>Webinars</q-item-section>
           </q-item>
           <q-item
             clickable
@@ -170,9 +170,18 @@
             <q-item-section>Reports and Publications</q-item-section>
           </q-item>
           <q-item clickable v-close-popup @click="$router.push('/data')">
-            <q-item-section>Data</q-item-section>
+            <q-item-section>Data Resources</q-item-section>
+          </q-item>
+          <q-item clickable v-close-popup @click="$router.push('/news')">
+            <q-item-section>In the News</q-item-section>
+          </q-item>
+          <q-item clickable v-close-popup @click="$router.push('/resources')">
+            <q-item-section>Site References</q-item-section>
           </q-item>
           <q-separator />
+          <q-item clickable v-ripple @click="$router.push('/funding')">
+            <q-item-section>Funding</q-item-section>
+          </q-item>
           <q-item clickable v-close-popup :to="{ name: 'faq' }">
             <q-item-section>FAQ</q-item-section>
           </q-item>

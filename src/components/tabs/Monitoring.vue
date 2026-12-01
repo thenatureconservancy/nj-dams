@@ -84,21 +84,33 @@
         </div>
         <q-dialog v-model="openMonitorFactsheet">
           <q-card>
-            <q-card-section>
-              <img
-                v-if="selectedPhoto"
-                :src="`/monitoring/${selectedPhoto.factsheet}`"
-                :alt="selectedPhoto.caption"
-                style="width: 100%; height: auto; border-radius: 4px"
-              />
-            </q-card-section>
-            <div class="text-center q-my-md">
-              <q-btn
-                label="Learn More"
-                color="primary"
-                :href="selectedPhoto.link"
-                target="_blank"
-              />
+            <div v-if="selectedPhoto.factsheet">
+              <q-card-section>
+                <img
+                  v-if="selectedPhoto"
+                  :src="`/monitoring/${selectedPhoto.factsheet}`"
+                  :alt="selectedPhoto.caption"
+                  style="width: 100%; height: auto; border-radius: 4px"
+                />
+              </q-card-section>
+              <div class="text-center q-my-md">
+                <q-btn
+                  label="Learn More"
+                  color="primary"
+                  :href="selectedPhoto.link"
+                  target="_blank"
+                />
+              </div>
+            </div>
+            <div v-else>
+              <q-card-section>
+                <div class="text-center text-h5 q-ma-md">
+                  <span class="material-icons-outlined text-primary">
+                    settings
+                  </span>
+                  <div>Coming soon!</div>
+                </div>
+              </q-card-section>
             </div>
           </q-card>
         </q-dialog>
@@ -110,80 +122,80 @@
 <script setup>
 const monitoringTopics = [
   {
-    name: 'floodplain-restoration-survivability.jpg',
-    factsheet: 'floodplain-restoration-factsheet.png',
-    caption: 'Floodplain Restoration and Survivability',
-    link: 'https://drive.google.com/file/d/1Qvd8WtwGzZLtgzxnx2TGeB0QmeUvXYvm/view',
+    name: "floodplain-restoration-survivability.jpg",
+    factsheet: "floodplain-restoration-factsheet.png",
+    caption: "Floodplain Restoration and Survivability",
+    link: "https://drive.google.com/file/d/1Qvd8WtwGzZLtgzxnx2TGeB0QmeUvXYvm/view",
   },
   {
-    name: 'fish_nj-fish_wildlife-2.webp',
-    factsheet: 'fish-monitoring-factsheet.png',
-    caption: 'Fish Monitoring',
-    link: 'https://drive.google.com/file/d/1nKJ5QR9cnzUyojKMiGOFl74vO5F7SSX7/view',
+    name: "fish_nj-fish_wildlife-2.webp",
+    factsheet: "fish-monitoring-factsheet.png",
+    caption: "Fish Monitoring",
+    link: "https://drive.google.com/file/d/1nKJ5QR9cnzUyojKMiGOFl74vO5F7SSX7/view",
   },
   {
-    name: 'turbidity.webp',
-    factsheet: 'turbidity-factsheet.png',
-    caption: 'Turbidity',
-    link: 'https://drive.google.com/file/d/16P_fIk92bpnGVOKGzadIeqzDC3_Ih1qa/view',
+    name: "turbidity.webp",
+    factsheet: "turbidity-factsheet.png",
+    caption: "Turbidity",
+    link: "https://drive.google.com/file/d/16P_fIk92bpnGVOKGzadIeqzDC3_Ih1qa/view",
   },
   {
-    name: 'temperature_tnc-1.webp',
-    factsheet: 'temperature-factsheet.png',
-    caption: 'Temperature',
-    link: 'https://drive.google.com/file/d/1vEypm5u-G-9i0uBR8l-RxAEJ6JUU1TLo/view',
+    name: "temperature_tnc-1.webp",
+    factsheet: "temperature-factsheet.png",
+    caption: "Temperature",
+    link: "https://drive.google.com/file/d/1vEypm5u-G-9i0uBR8l-RxAEJ6JUU1TLo/view",
   },
   {
-    name: 'recreation_tnc-1.webp',
-    factsheet: 'recreation-factsheet.png',
-    caption: 'Recreation',
-    link: 'https://drive.google.com/file/d/1wYvJiFPtRFGOgdZfHflIS18rLMFkoFZe/view',
+    name: "recreation_tnc-1.webp",
+    factsheet: "recreation-factsheet.png",
+    caption: "Recreation",
+    link: "https://drive.google.com/file/d/1wYvJiFPtRFGOgdZfHflIS18rLMFkoFZe/view",
   },
   {
-    name: 'chemistry-loggers-waterquality-2.webp',
-    factsheet: 'chemistry-factsheet.png',
-    caption: 'Chemistry',
-    link: 'https://drive.google.com/file/d/1_z7DflCaIRFKGSpJPYb_Na2Hw7jz0hbU/view',
+    name: "chemistry-loggers-waterquality-2.webp",
+    factsheet: "chemistry-factsheet.png",
+    caption: "Chemistry",
+    link: "https://drive.google.com/file/d/1_z7DflCaIRFKGSpJPYb_Na2Hw7jz0hbU/view",
   },
   {
-    name: 'benthic-invertebrates.webp',
-    factsheet: 'benthic-environments-factsheet.png',
-    caption: 'Benthic Invertebrates',
-    link: 'https://drive.google.com/file/d/1nFeu7nJtC39B5XCBHdctl5pqJ0pm-Xml/view',
+    name: "benthic-invertebrates.webp",
+    factsheet: "benthic-environments-factsheet.png",
+    caption: "Benthic Invertebrates",
+    link: "https://drive.google.com/file/d/1nFeu7nJtC39B5XCBHdctl5pqJ0pm-Xml/view",
   },
   {
-    name: 'presence-of-invasive-species.webp',
-    factsheet: 'invasive-species-factsheet.png',
-    caption: 'Invasive Species',
-    link: 'https://drive.google.com/file/d/1QoZfbUpYJ8t8LxuH5pBtRLfu9NlPeOgr/view',
+    name: "presence-of-invasive-species.webp",
+    factsheet: "invasive-species-factsheet.png",
+    caption: "Invasive Species",
+    link: "https://drive.google.com/file/d/1QoZfbUpYJ8t8LxuH5pBtRLfu9NlPeOgr/view",
   },
   {
-    name: '12-mussels_relocation-1.webp',
-    factsheet: 'mussels-factsheet.png',
-    caption: 'Mussels',
-    link: 'https://drive.google.com/file/d/179wIoLvk_BkrVpJURgxrhK4MNqUf2zyi/view',
+    name: "12-mussels_relocation-1.webp",
+    factsheet: "mussels-factsheet.png",
+    caption: "Mussels",
+    link: "https://drive.google.com/file/d/179wIoLvk_BkrVpJURgxrhK4MNqUf2zyi/view",
   },
   {
-    name: 'habitat-assessment.webp',
-    factsheet: 'habitat-assessment-factsheet.png',
-    caption: 'Habitat Assessment',
-    link: 'https://drive.google.com/file/d/1S_YnaTnZbZRSmGmdg2x6nvBctJMTNr-g/view',
+    name: "habitat-assessment.webp",
+    factsheet: "habitat-assessment-factsheet.png",
+    caption: "Habitat Assessment",
+    link: "https://drive.google.com/file/d/1S_YnaTnZbZRSmGmdg2x6nvBctJMTNr-g/view",
   },
   {
-    name: 'picture1.webp',
-    factsheet: '',
-    caption: 'Sediment & Geomorphology',
-    link: '',
+    name: "picture1.webp",
+    factsheet: "",
+    caption: "Sediment & Geomorphology",
+    link: "",
   },
   {
-    name: 'flooding-hydrology.webp',
-    factsheet: '',
-    caption: 'Flooding & Hydrology',
-    link: '',
+    name: "flooding-hydrology.webp",
+    factsheet: "",
+    caption: "Flooding & Hydrology",
+    link: "",
   },
 ];
 
-import { ref } from 'vue';
+import { ref } from "vue";
 
 const selectedPhoto = ref(null);
 const openMonitorFactsheet = ref(false);

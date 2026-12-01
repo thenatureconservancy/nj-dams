@@ -2,7 +2,7 @@
   <!-- <div id="header-title" class="shadow-1 text-center text-h5 q-mb-lg">
     Dams 101
   </div> -->
-  <h2 id="header-title">Dams 101</h2>
+  <h2 id="header-title">Dam Removal 101</h2>
   <div id="content">
     <q-list>
       <q-item clickable v-ripple href="#what">

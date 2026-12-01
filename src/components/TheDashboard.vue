@@ -159,7 +159,7 @@
 
             <div v-if="ms.selectedDashboardDam" style="line-height: 1.5">
               <div>
-                <span class="text-bold"> Name:</span>
+                <span class="text-bold"> Dam Name:</span>
                 {{ ms.selectedDashboardDam.Dam_Name }}
               </div>
               <div>
@@ -167,15 +167,15 @@
                 {{ ms.selectedDashboardDam.Project_Lead_Agency_Org }}
               </div>
               <div>
-                <span class="text-bold"> Partners:</span>
+                <span class="text-bold"> Partners Involved:</span>
                 {{ ms.selectedDashboardDam.Partners_Involved }}
               </div>
               <div>
-                <span class="text-bold"> Funding Needed?:</span>
+                <span class="text-bold"> Is Funding Needed?:</span>
                 {{ ms.selectedDashboardDam.Is_funding_Needed_Y_N_ }}
               </div>
               <div>
-                <span class="text-bold"> Funder(s):</span>
+                <span class="text-bold"> Project Funders:</span>
                 {{ ms.selectedDashboardDam.Name_of_Funder_s_ }}
               </div>
             </div>
@@ -645,8 +645,21 @@ const onReady = async () => {
     latitudeField: "Lat",
     longitudeField: "Long",
     renderer: {
-      type: "simple",
-      symbol: {
+      type: "unique-value",
+      valueExpression:
+        'Lower(Trim(DefaultValue($feature["Project_Stage_feasibility_engineering_design_permitting_construction_"], "")))',
+      uniqueValueInfos: [
+        {
+          value: "complete",
+          symbol: {
+            type: "simple-marker",
+            color: "#a1d99b",
+            size: 10,
+            outline: { color: "black", width: 0.75 },
+          },
+        },
+      ],
+      defaultSymbol: {
         type: "simple-marker",
         color: "#166534",
         size: 10,
