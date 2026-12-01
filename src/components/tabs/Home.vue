@@ -23,7 +23,7 @@
       <template #before>
         <img
           alt="Landscape photo"
-          src="/public/banner.jpg"
+          src="/banner.JPG"
           :width="width"
           style="height: 100%; object-fit: cover"
           class="absolute-top-left"
@@ -33,7 +33,7 @@
       <template #after>
         <img
           alt="Landscape photo in black and white"
-          src="/public/header-bg-after.jpg"
+          src="/header-bg-after.jpg"
           :width="width"
           style="height: 100%; object-fit: cover; object-position: 50% 35%"
           class="absolute-top-right"
@@ -264,13 +264,6 @@ const navigateToContact = () => {
 
   /* allows splitter dragging through overlay */
   pointer-events: none;
-}
-
-.hero-content {
-  /* text-align: center;
-  color: white;
-  font-weight: 300; */
-  /* text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8); */
 }
 
 /* Mobile: stack video between the title and the text */
