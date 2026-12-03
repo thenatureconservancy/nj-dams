@@ -28,6 +28,7 @@ export const useMapStore = defineStore("mapStore", () => {
   const damNames = ref(null);
   const dashboardDams = ref([]);
   const selectedDashboardDam = ref(null);
+  const numCompleted = ref(null);
   const sdrpCheckbox = ref(false);
 
   // FUNCTIONS
@@ -37,7 +38,21 @@ export const useMapStore = defineStore("mapStore", () => {
     console.log(webMap);
   }
 
+  // Reset map/dashboard state to defaults (called when entering those pages)
+  function resetMapState() {
+    mapInfo.value = true;
+    dashboardInfo.value = true;
+    selectedDashboardDam.value = null;
+    selectedCounty.value = [];
+    selectedCongressionalDistrict.value = [];
+    selectedOwner.value = [];
+    selectedCondition.value = [];
+    envJusticeTract.value = false;
+    envJusticeTribe.value = false;
+  }
+
   return {
+    resetMapState,
     splitterModel,
     mobileSplitterModel,
     leftPanelInfo,
@@ -64,6 +79,7 @@ export const useMapStore = defineStore("mapStore", () => {
     damNames,
     dashboardDams,
     selectedDashboardDam,
+    numCompleted,
     sdrpCheckbox,
   };
 });

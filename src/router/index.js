@@ -1,4 +1,5 @@
 import { createRouter, createWebHashHistory } from "vue-router";
+import { useMapStore } from "../store/index";
 import CaseStudies from "../components/tabs/CaseStudies.vue";
 import Home from "../components/tabs/Home.vue";
 import Faq from "../components/tabs/Faq.vue";
@@ -103,6 +104,13 @@ const routes = [
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes,
+});
+
+// Reset map/dashboard state each time either page is entered
+router.beforeEach((to) => {
+  if (to.name === "map" || to.name === "dashboard") {
+    useMapStore().resetMapState();
+  }
 });
 
 router.afterEach(() => {

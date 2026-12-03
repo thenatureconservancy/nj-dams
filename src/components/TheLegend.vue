@@ -8,7 +8,7 @@
       <div>
         <div class="q-mb-md" style="display: flex; line-height: 1">
           Prioritization for Ecologic Gains<span
-            class="material-icons-outlined q-ml-sm"
+            class="material-icons-outlined q-ml-sm text-primary"
           >
             info
             <q-tooltip

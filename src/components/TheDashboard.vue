@@ -124,6 +124,14 @@
             remove_circle_outline </span
           >{{ ms.damNames.length }}
         </div>
+        <q-separator v-if="ms.damNames" />
+        <div class="text-center stat-label">Num. of Completed Projects</div>
+
+        <div class="stat-value" v-if="ms.damNames">
+          <span class="material-icons-outlined text-primary">
+            check_circle </span
+          >{{ ms.numCompleted }}
+        </div>
       </div>
       <div class="shadow-2 panel" id="num-miles">
         <div class="text-center stat-label">Total Miles Reconnected</div>
@@ -172,7 +180,13 @@
               </div>
               <div>
                 <span class="text-bold"> Is Funding Needed?:</span>
-                {{ ms.selectedDashboardDam.Is_funding_Needed_Y_N_ }}
+                {{
+                  { Y: "Yes", N: "No" }[
+                    String(ms.selectedDashboardDam.Is_funding_Needed_Y_N_)
+                      .trim()
+                      .toUpperCase()
+                  ] ?? ms.selectedDashboardDam.Is_funding_Needed_Y_N_
+                }}
               </div>
               <div>
                 <span class="text-bold"> Project Funders:</span>
@@ -574,16 +588,27 @@ const source = new PortalBasemapsSource({
 // Image file keyed by dam name
 const damImages = Object.fromEntries(
   [
+    "Bear Swamp Pond Dam.jpg",
+    "Beattys Mill Dam.png",
+    "Blackwells Mills Dam.jpg",
+    "Bloomsbury Graphite Dam.JPG",
+    "Burnt Mills Dam.jpg",
     "Calco Dam.jpg",
     "Cedar Grove Dam.JPG",
+    "Centerton Lake Dam.jpg",
     "Coles Mill Dam.png",
     "Columbia Lake.JPG",
     "County Line Dam.JPG",
     "Darts Mills Dam.jpg",
     "Finesville Dam.png",
-    "Hughesville Dam.webp",
-    "Island Farm Weir (Nature-Like Fishway).jpg",
+    "Hackettstown Res. Dam.jpeg",
+    "Headgates Dam.jpg",
+    "Hughesville Dam.png",
+    "Island Farm Weir Dam.jpg",
+    "Lopatcong Creek Lh-d 1.jpeg",
+    "Lower E.R. Collins and Son Dam.jpg",
     "Memorial Park Pond Dam.jpg",
+    "Mine Hill Reservoir Dam.JPG",
     "Nevius Street Dam.jpg",
     "No Name Dam.jpg",
     "Nunns Mill Dam.jpg",
@@ -591,7 +616,10 @@ const damImages = Object.fromEntries(
     "Paulina Lake Dam.JPG",
     "Robert Street Dam.jpg",
     "Rockafellows Mills Dam.jpg",
+    "Upper E.R. Collins and Son Dam.jpg",
     "Warren Mill Dam.png",
+    "Weis Dam.jpg",
+    "Weston Mill Dam.jpg",
   ].map((file) => [file.replace(/\.[^.]+$/, ""), file]),
 );
 
@@ -599,6 +627,7 @@ const damImages = Object.fromEntries(
 const normalizeName = (s) =>
   String(s)
     .replace(/["'\u201C\u201D]/g, "")
+    .replace(/\s*&\s*/g, " and ")
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
@@ -707,9 +736,22 @@ const onReady = async () => {
 
   console.log(ms.dashboardDams);
 
-  ms.damNames = result.features.map(
-    (feature) => feature.attributes["Dam_Name"],
-  );
+  ms.numCompleted = result.features.filter(
+    (dam) =>
+      String(
+        dam.attributes
+          .Project_Stage_feasibility_engineering_design_permitting_construction_ ??
+          "",
+      )
+        .trim()
+        .toLowerCase() === "complete",
+  ).length;
+
+  ms.damNames = result.features
+    .map((feature) => feature.attributes["Dam_Name"])
+    .sort((a, b) =>
+      String(a).localeCompare(String(b), undefined, { sensitivity: "base" }),
+    );
 
   mapView.on("click", (event) => {
     selectDam(event);

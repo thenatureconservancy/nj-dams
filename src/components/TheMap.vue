@@ -80,7 +80,7 @@
           <div style="display: flex">
             <div>Community</div>
             <span
-              class="material-icons-outlined q-ml-sm"
+              class="material-icons-outlined q-ml-sm text-primary"
               style="line-height: 1.4; font-size: 16px"
             >
               info
