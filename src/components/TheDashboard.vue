@@ -108,8 +108,9 @@
                       class="material-icons-outlined q-mr-sm text-primary"
                       style="line-height: 1"
                     >
-                      launch </span
-                    >{{ dam }}
+                      launch
+                    </span>
+                    {{ displayDamName(dam) }}
                   </div>
                 </q-item-section>
               </q-item>
@@ -136,7 +137,8 @@
       <div class="shadow-2 panel" id="num-miles">
         <div class="text-center stat-label">Total Miles Reconnected</div>
         <div class="stat-value">
-          <span class="material-icons-outlined text-primary"> water </span>100
+          <span class="material-icons-outlined text-primary"> water </span>
+          <div>{{ ms.totalMilesReconnected }}</div>
         </div>
       </div>
 
@@ -168,7 +170,7 @@
             <div v-if="ms.selectedDashboardDam" style="line-height: 1.5">
               <div>
                 <span class="text-bold"> Dam Name:</span>
-                {{ ms.selectedDashboardDam.Dam_Name }}
+                {{ displayDamName(ms.selectedDashboardDam.Dam_Name) }}
               </div>
               <div>
                 <span class="text-bold"> Project Lead:</span>
@@ -285,9 +287,13 @@
             <div class="text-center stat-label">Miles Reconnected</div>
             <div
               v-if="ms.selectedDashboardDam"
+              class="text-center"
               style="font-size: 1.8em; margin: auto"
             >
               <span class="material-icons-outlined text-primary"> water </span>
+              <div class="text-center">
+                {{ ms.selectedDashboardDam.Miles_Reconnected }}
+              </div>
             </div>
           </div>
         </div>
@@ -614,6 +620,7 @@ const damImages = Object.fromEntries(
     "Nunns Mill Dam.jpg",
     "Oak Ridge Lake Dam.jpg",
     "Paulina Lake Dam.JPG",
+    "Pyramid Mountain Park Dam.jpg",
     "Robert Street Dam.jpg",
     "Rockafellows Mills Dam.jpg",
     "Upper E.R. Collins and Son Dam.jpg",
@@ -635,7 +642,87 @@ const normalizeName = (s) =>
 const imageByName = Object.fromEntries(
   Object.entries(damImages).map(([name, file]) => [normalizeName(name), file]),
 );
+// Dams that can't be matched to /dams.csv by name; matched by SARPID instead
+const damSarpIds = [
+  { name: "Hughesville Dam", sarpid: "NJ92874" },
+  { name: "No Name Dam", sarpid: "NJ92212" },
+  { name: "Weston Mill Dam", sarpid: "NJ92847" },
+  { name: "Calco Dam", sarpid: "NJ92266" },
+  { name: "Columbia Lake", sarpid: "NJ19231" },
+  // Name is not unique in dams.csv, or it is spelled differently
+  { name: "Blackwells Mills Dam", sarpid: "NJ93169" },
+  { name: "Bear Swamp Pond Dam", sarpid: "NJ64672" },
+  { name: "Lopatcong Creek Lh-d 1", sarpid: "NJ93188" },
+];
+const sarpIdByName = Object.fromEntries(
+  damSarpIds.map(({ name, sarpid }) => [normalizeName(name), sarpid]),
+);
 
+// Minimal CSV parser (handles quoted fields, escaped quotes and CRLF)
+const parseCsv = (text) => {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (c === '"') {
+        inQuotes = false;
+      } else {
+        field += c;
+      }
+    } else if (c === '"') {
+      inQuotes = true;
+    } else if (c === ",") {
+      row.push(field);
+      field = "";
+    } else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field);
+      field = "";
+      if (row.length > 1 || row[0] !== "") rows.push(row);
+      row = [];
+    } else {
+      field += c;
+    }
+  }
+  if (field !== "" || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+};
+
+// Returns a function: dam name -> GainMiles (number) from /dams.csv, or null
+const loadGainMilesLookup = async () => {
+  const text = await (await fetch("/dams.csv")).text();
+  const [header, ...rows] = parseCsv(text);
+  const nameIdx = header.indexOf("Name");
+  const sarpIdx = header.indexOf("SARPID");
+  const gainIdx = header.indexOf("GainMiles");
+
+  const bySarpId = new Map();
+  const byName = new Map();
+  rows.forEach((r) => {
+    const gain = r[gainIdx] === "" ? null : Number(r[gainIdx]);
+    bySarpId.set(r[sarpIdx], gain);
+    const key = normalizeName(r[nameIdx]);
+    if (!byName.has(key)) byName.set(key, gain);
+  });
+
+  return (damName) => {
+    const key = normalizeName(damName);
+    const sarpid = sarpIdByName[key];
+    const gain = sarpid ? bySarpId.get(sarpid) : byName.get(key);
+    return gain ?? null;
+  };
+};
+
+// match the key ignoring spaces/underscores/case.
 // match the key ignoring spaces/underscores/case.
 const getDamName = (graphic) => {
   const attrs = graphic.attributes || {};
@@ -644,6 +731,17 @@ const getDamName = (graphic) => {
   );
   return key && attrs[key] ? String(attrs[key]).trim() : "";
 };
+
+// Display-only name overrides; underlying data keeps the original names
+const displayNameOverrides = {
+  "island farm weir dam": "Island Farm Weir (Nature-Like Fishway Project)",
+};
+const displayDamName = (name) =>
+  displayNameOverrides[
+    String(name ?? "")
+      .trim()
+      .toLowerCase()
+  ] ?? name;
 
 // Set once the map is ready so the template can call selectDam
 let selectDamRef = null;
@@ -701,7 +799,7 @@ const onReady = async () => {
         const container = document.createElement("div");
 
         const heading = document.createElement("p");
-        heading.textContent = getDamName(event.graphic);
+        heading.textContent = displayDamName(getDamName(event.graphic));
 
         const img = document.createElement("img");
         img.src = `/dashboardDams/${encodeURIComponent(
@@ -730,9 +828,22 @@ const onReady = async () => {
     outFields: ["*"],
   });
 
+  const getGainMiles = await loadGainMilesLookup();
+
+  // Sum the unrounded miles for dashboard dams only (nulls count as 0),
+  // then round the total, so it isn't skewed by per-dam rounding
+  let rawTotalMiles = 0;
+
   result.features.forEach((dam) => {
+    const miles = getGainMiles(dam.attributes.Dam_Name);
+    rawTotalMiles += miles ?? 0;
+    // Whole numbers, except values under 1 keep their decimals
+    dam.attributes.Miles_Reconnected =
+      miles === null || miles < 1 ? miles : Math.round(miles);
     ms.dashboardDams.push(dam.attributes);
   });
+
+  ms.totalMilesReconnected = Math.round(rawTotalMiles);
 
   console.log(ms.dashboardDams);
 
@@ -778,7 +889,10 @@ const onReady = async () => {
 
     if (!graphic) return;
 
-    ms.selectedDashboardDam = graphic.attributes;
+    ms.selectedDashboardDam =
+      ms.dashboardDams.find(
+        (d) => d.Dam_Name === graphic.attributes.Dam_Name,
+      ) ?? graphic.attributes;
 
     mapView.goTo({
       target: graphic.geometry,

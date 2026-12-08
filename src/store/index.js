@@ -28,6 +28,7 @@ export const useMapStore = defineStore("mapStore", () => {
   const damNames = ref(null);
   const dashboardDams = ref([]);
   const selectedDashboardDam = ref(null);
+  const totalMilesReconnected = ref(null);
   const numCompleted = ref(null);
   const sdrpCheckbox = ref(false);
 
@@ -81,5 +82,6 @@ export const useMapStore = defineStore("mapStore", () => {
     selectedDashboardDam,
     numCompleted,
     sdrpCheckbox,
+    totalMilesReconnected,
   };
 });
